@@ -1,0 +1,27 @@
+# Local-only Claude Code settings (per-user overrides, secrets)
+.claude/settings.local.json
+.claude/.credentials.json
+
+# MCP connector config — real keys live here, never commit
+.mcp.json
+!.mcp.json.example
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python / Excel temp files
+__pycache__/
+*.pyc
+~$*.xlsx
+~$*.xlsm
+
+# Output staging — uncomment if you do NOT want to commit valuation outputs
+# outputs/
