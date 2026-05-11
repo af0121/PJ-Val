@@ -101,8 +101,15 @@ base ケースの数値は IC memo 本文と必ず一致させてください。
 PJ-Val/
 ├── .claude/
 │   └── settings.json        # マーケットプレイスとプラグインの有効化
+├── .mcp.json.example        # MCP データコネクタ雛形（11 プロバイダ）
 ├── CLAUDE.md                # Valuation 作業ルール
 ├── README.md                # 本ファイル
+├── firm-context/            # 自社用語・プロセス・標準前提値
+├── templates/               # ブランド付き PPT/Excel/Word テンプレート
+├── docs/
+│   └── msft-365-addin.md    # Excel/PPT 内アドインのデプロイ手順
+├── managed-agents/          # 対話 UI なしの API デプロイ設定
+│   └── valuation-reviewer/agent.yaml.example
 ├── inputs/                  # 元データ（10-K, CIM, etc.）日付付きで保存
 └── outputs/
     └── <Ticker>-<YYYYMM>/   # 案件単位のモデル・メモ・チャート
@@ -111,6 +118,19 @@ PJ-Val/
         ├── returns/
         └── ic-memo.md
 ```
+
+## 追加セットアップ（任意）
+
+本リポジトリは [`anthropics/financial-services`](https://github.com/anthropics/financial-services) が
+推奨するカスタマイズポイントを取り込んでいます。必要に応じて利用してください。
+
+| 項目 | 場所 | 概要 |
+|------|------|------|
+| MCP データコネクタ | `.mcp.json.example` | コピーして `.mcp.json` を作成（gitignore 済み）。API キーは env var 経由 |
+| 自社用語・標準値 | `firm-context/README.md` | glossary / process / formatting / peer-sets 等を Markdown で配置 |
+| ブランドテンプレート | `templates/README.md` | `/ppt-template` で取り込む PPT / Excel / Word の置き場 |
+| Microsoft 365 アドイン | `docs/msft-365-addin.md` | Excel/PPT 内から Claude を呼ぶアドインのデプロイ手順 |
+| Managed Agent (API) | `managed-agents/README.md` | headless で API デプロイする設定雛形 |
 
 ---
 
@@ -128,9 +148,21 @@ PJ-Val/
 ## 注意事項
 
 - API キー、ベンダー認証情報、クライアント機密はコミット禁止。
-  ローカル設定は `.claude/settings.local.json` を使う。
+  ローカル設定は `.claude/settings.local.json`、MCP の実キーは `.mcp.json`（共に gitignore 済み）を使う。
 - `main` への直接 push は禁止。`claude/<topic>-<id>` ブランチで作業し PR を出す。
 - 詳細な作業ルールは [`CLAUDE.md`](./CLAUDE.md) を参照。
+
+## 免責事項 (Disclaimer)
+
+このリポジトリで生成されるすべての出力は **アナリストのドラフト作業物** です:
+
+- ✅ 人間レビューを前提としたドラフト
+- ✅ サインオフ前のステージング
+- ❌ 投資・法務・税務・会計のアドバイスではありません
+- ❌ 取引執行、推奨、台帳記帳、与信承認の根拠にはしません
+
+数値・前提・引用元の検証、適用法令・規制・社内コンプライアンスへの適合確認は
+すべてユーザー側の責務です。
 
 ---
 

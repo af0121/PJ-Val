@@ -1,0 +1,82 @@
+{
+  "_comment": "Copy this file to .mcp.json and fill in only the providers you have credentials for. .mcp.json is gitignored — never commit real keys. Each provider's API key should come from an environment variable, not be hardcoded here.",
+  "mcpServers": {
+    "daloopa": {
+      "type": "http",
+      "url": "https://mcp.daloopa.com/server/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DALOOPA_API_KEY}"
+      }
+    },
+    "morningstar": {
+      "type": "http",
+      "url": "https://mcp.morningstar.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MORNINGSTAR_API_KEY}"
+      }
+    },
+    "sp-global": {
+      "type": "http",
+      "url": "https://kfinance.kensho.com/integrations/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SP_GLOBAL_API_KEY}"
+      }
+    },
+    "factset": {
+      "type": "http",
+      "url": "https://mcp.factset.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FACTSET_API_KEY}"
+      }
+    },
+    "moodys": {
+      "type": "http",
+      "url": "https://api.moodys.com/genai-ready-data/m1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MOODYS_API_KEY}"
+      }
+    },
+    "mt-newswires": {
+      "type": "http",
+      "url": "https://vast-mcp.blueskyapi.com/mtnewswires",
+      "headers": {
+        "Authorization": "Bearer ${MT_NEWSWIRES_API_KEY}"
+      }
+    },
+    "aiera": {
+      "type": "http",
+      "url": "https://mcp-pub.aiera.com",
+      "headers": {
+        "Authorization": "Bearer ${AIERA_API_KEY}"
+      }
+    },
+    "lseg": {
+      "type": "http",
+      "url": "https://api.analytics.lseg.com/lfa/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LSEG_API_KEY}"
+      }
+    },
+    "pitchbook": {
+      "type": "http",
+      "url": "https://premium.mcp.pitchbook.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PITCHBOOK_API_KEY}"
+      }
+    },
+    "chronograph": {
+      "type": "http",
+      "url": "https://ai.chronograph.pe/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CHRONOGRAPH_API_KEY}"
+      }
+    },
+    "egnyte": {
+      "type": "http",
+      "url": "https://mcp-server.egnyte.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${EGNYTE_API_KEY}"
+      }
+    }
+  }
+}

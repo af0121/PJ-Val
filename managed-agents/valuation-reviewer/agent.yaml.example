@@ -1,0 +1,60 @@
+# Managed Agent config — Valuation Reviewer
+# Copy to agent.yaml (gitignored) and fill in environment-specific values.
+# Reference: https://github.com/anthropics/financial-services/tree/main/managed-agent-cookbooks
+
+name: valuation-reviewer
+description: >
+  Ingests GP packages, runs the firm's valuation template,
+  and stages LP reporting drafts for human sign-off.
+
+# Model selection — pick the latest Claude available to your org
+model: claude-opus-4-7
+
+# System prompt — keep firm-specific terminology in firm-context/ and reference here
+system_prompt_file: ../../firm-context/valuation-reviewer-prompt.md
+
+# Skills bundled at deploy time (sourced from financial-analysis plugin)
+skills:
+  - dcf
+  - comps
+  - lbo
+  - 3-statement-model
+  - debug-model
+  - xlsx-author
+  - pptx-author
+
+# Leaf-worker subagents — each handles a focused sub-task
+subagents:
+  - name: model-builder
+    config: subagents/model-builder.yaml
+  - name: memo-drafter
+    config: subagents/memo-drafter.yaml
+  - name: comps-puller
+    config: subagents/comps-puller.yaml
+
+# Data connectors — set via environment variables, NOT inlined here
+mcp_servers_file: ../../.mcp.json    # gitignored real config
+
+# Output routing — every artifact must land under outputs/<deal>/
+output:
+  base_dir: ../../outputs
+  naming: "{ticker}-{yyyymm}"
+  formats:
+    - xlsx
+    - pptx
+    - md
+
+# Human-in-the-loop checkpoints — required for IC sign-off
+checkpoints:
+  - name: pre-ic-review
+    description: "Pause for human review before IC memo finalization"
+    blocking: true
+
+# Steering events — sample shapes; never include real client data
+example_events_dir: examples/
+
+# Telemetry / audit
+audit:
+  enabled: true
+  log_dir: ../../outputs/_audit
+  redact_pii: true

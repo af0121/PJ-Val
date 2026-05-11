@@ -63,6 +63,56 @@ Claude Code Web (Cowork) で `claude-for-financial-services` マーケットプ�
 - `main` への直接 push は禁止。必ず PR 経由でマージする。
 - 1 PR = 1 案件 / 1 機能を原則とする。
 
+## 出力ファイルの保存先（Output Style）
+
+`xlsx-author` / `pptx-author` skill が生成するファイルは、**必ず案件単位の
+ディレクトリに保存すること**:
+
+```
+outputs/<Ticker>-<YYYYMM>/
+├── dcf/<Ticker>-DCF-v1.xlsx
+├── comps/<Ticker>-Comps-v1.xlsx
+├── returns/<Ticker>-Returns-v1.xlsx
+├── ic-memo.md
+└── deck/<Ticker>-Pitch-v1.pptx
+```
+
+ファイル名にはバージョン suffix（`-v1`, `-v2` …）を付け、上書きではなく
+新規バージョンとして残す。最終版は `-final` 接尾辞を付ける。
+
+## MCP データコネクタ
+
+`.mcp.json.example` に Daloopa / FactSet / S&P / Moody's / LSEG / PitchBook など
+本家リポジトリ準拠の 11 プロバイダ雛形を用意済み。利用するには:
+
+1. `cp .mcp.json.example .mcp.json`（`.mcp.json` は gitignore 済み）
+2. 自社で契約しているプロバイダのみ残し、不要な行は削除
+3. API キーは **環境変数**（`DALOOPA_API_KEY` 等）で注入。**ファイルに直書きしない**。
+
+## Firm Context / Templates
+
+- `firm-context/` … 自社用語・プロセス・標準前提値（公開可能なもののみ）
+- `templates/` … `/ppt-template` 用のブランド付きテンプレート（汎用のみ）
+- 詳細は各ディレクトリの README を参照。
+
+## Microsoft 365 Add-in / Managed Agent
+
+- Excel/PPT 内から Claude を呼ぶアドイン: `docs/msft-365-addin.md`
+- 対話 UI なしで API デプロイする Managed Agent: `managed-agents/README.md`
+- いずれも **シークレットは env var 経由**。Azure / API キーは絶対にコミットしない。
+
+## 重要な免責事項（Disclaimer）
+
+このリポジトリで生成されるすべての出力は **アナリストのドラフト作業物** であり:
+
+- ✅ 人間レビューに供することを目的としたもの
+- ✅ サインオフ前のステージング
+- ❌ 投資・法務・税務・会計のアドバイスではない
+- ❌ 取引執行、推奨、台帳記帳、与信承認の根拠にはしない
+
+**最終責任**: 数値・前提・引用元の検証、適用法令・規制・社内コンプライアンス
+への適合確認はすべてユーザー側の責務とする。
+
 ## ローカル設定の上書き
 
 個人用の設定（自分のショートカット、テーマ等）は `.claude/settings.local.json`
